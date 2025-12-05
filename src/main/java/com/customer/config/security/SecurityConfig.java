@@ -41,7 +41,7 @@ public class SecurityConfig {
                 // CUSTOMER - ADMIN puede todo, CUSTOMER solo consulta y modifica su propio perfil
                 .requestMatchers(HttpMethod.GET, "/customer").hasAuthority("ADMIN")
                 .requestMatchers(HttpMethod.GET, "/customer/{id}").hasAnyAuthority("ADMIN", "CUSTOMER")
-                .requestMatchers(HttpMethod.POST, "/customer").hasAuthority("ADMIN")
+                .requestMatchers(HttpMethod.POST, "/customer").hasAuthority("CUSTOMER")
                 .requestMatchers(HttpMethod.PUT, "/customer/{id}").hasAnyAuthority("ADMIN", "CUSTOMER")
                 .requestMatchers(HttpMethod.PATCH, "/customer/{id}/enable").hasAuthority("ADMIN")
                 .requestMatchers(HttpMethod.PATCH, "/customer/{id}/disable").hasAuthority("ADMIN")
@@ -52,7 +52,13 @@ public class SecurityConfig {
                 // CART ITEM - Solo CUSTOMER puede agregar productos a su carrito
                 .requestMatchers(HttpMethod.POST, "/cart-item").hasAuthority("CUSTOMER")
                 
-                
+                // CART ITEM
+                .requestMatchers(HttpMethod.POST, "/cart-item").hasAuthority("CUSTOMER")
+                .requestMatchers(HttpMethod.GET, "/cart-item/{customer_id}").hasAnyAuthority("ADMIN", "CUSTOMER")
+
+                // NUEVOS ENDPOINTS PARA ELIMINAR
+                .requestMatchers(HttpMethod.DELETE, "/cart-item/{id}").hasAnyAuthority("ADMIN", "CUSTOMER")
+                .requestMatchers(HttpMethod.DELETE, "/cart-item/clear/{customer_id}").hasAnyAuthority("ADMIN", "CUSTOMER")
                 
                 .requestMatchers(HttpMethod.GET, "/cart-item/{customer_id}").hasAnyAuthority("ADMIN", "CUSTOMER")
                 .requestMatchers(HttpMethod.POST, "/cart-item").hasAuthority("CUSTOMER")

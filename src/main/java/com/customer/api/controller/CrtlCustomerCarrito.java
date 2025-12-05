@@ -6,12 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.BindingResult;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.customer.api.dto.in.DtoCustomerCarrito;
 import com.customer.api.entity.CartItem;
@@ -24,7 +19,7 @@ import jakarta.validation.Valid;
 
 @RestController
 @RequestMapping("/cart-item")
-@Tag(name = "Customer", description = "Administración de clientes")
+@Tag(name = "Cart Item", description = "Gestión del carrito de compras")
 public class CrtlCustomerCarrito {
 	
 	@Autowired
@@ -41,5 +36,19 @@ public class CrtlCustomerCarrito {
 			throw new ApiException(HttpStatus.BAD_REQUEST, bindingResult.getFieldError().getDefaultMessage());
 
 		return svc.createCarrito(in);
+	}
+
+	// 1.3 Eliminar un artículo del carrito 
+	// URL Ejemplo: DELETE http://localhost:8082/cart-item/2
+	@DeleteMapping("/{id}")
+	public ResponseEntity<ApiResponse> deleteCartItem(@PathVariable("id") Integer id) {
+		return svc.deleteCartItem(id);
+	}
+
+	// 1.4 Vaciar carrito (Por ID del cliente)
+	// URL Ejemplo: DELETE http://localhost:8082/cart-item/clear/1
+	@DeleteMapping("/clear/{customer_id}") 
+	public ResponseEntity<ApiResponse> clearCart(@PathVariable("customer_id") Integer customer_id) {
+		return svc.clearCart(customer_id); 
 	}
 }

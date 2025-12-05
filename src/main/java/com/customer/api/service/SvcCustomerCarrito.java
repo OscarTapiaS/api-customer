@@ -9,7 +9,11 @@ import com.customer.api.entity.CartItem;
 import com.customer.common.dto.ApiResponse;
 
 public interface SvcCustomerCarrito {
-	
-	public ResponseEntity<ApiResponse> createCarrito(DtoCustomerCarrito id);
-	public ResponseEntity<List<CartItem>> getCartItemsByCustomer(Integer customer_id);
+
+    public ResponseEntity<ApiResponse> createCarrito(DtoCustomerCarrito in);
+    public ResponseEntity<List<CartItem>> getCartItemsByCustomer(Integer customer_id);
+
+    
+    public ResponseEntity<ApiResponse> deleteCartItem(Integer id);
+    public ResponseEntity<ApiResponse> clearCart(Integer customer_id);
 }
